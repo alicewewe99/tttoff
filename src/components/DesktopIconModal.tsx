@@ -18,8 +18,8 @@ interface DesktopIconModalProps {
 }
 
 const STYLE_OPTIONS: { id: IconStyleId; label: string; desc: string }[] = [
-  { id: 'gouache', label: '水粉插畫精裝版', desc: '細緻手繪民俗花框與花栗鼠' },
-  { id: 'classic', label: '經典幾何手繪版', desc: '原版程式繪製童話花栗鼠' },
+  { id: 'gouache', label: '聖誕花栗鼠仙女棒版', desc: '聖誕帽圍巾大頭上半身與星星仙女棒' },
+  { id: 'classic', label: '經典民俗童話版', desc: '手繪水粉花框花栗鼠圖示' },
 ];
 
 const LABEL_PRESETS = ['', '請假通知', '每日請假'];
@@ -68,7 +68,7 @@ export function DesktopIconModal({
 
   if (!open) return null;
 
-  const baseName = `長輩請假通知_${style === 'gouache' ? '水粉花栗鼠' : '經典花栗鼠'}`;
+  const baseName = `長輩請假通知_${style === 'gouache' ? '聖誕花栗鼠' : '經典花栗鼠'}`;
 
   const handleDownloadIco = async () => {
     setExporting(true);
@@ -112,7 +112,7 @@ export function DesktopIconModal({
               桌面圖示製作與下載
             </h2>
             <p className="text-xs text-white/90">
-              民俗水粉童話花栗鼠 · 支援 Windows、Mac、iPhone 與 Android
+              聖誕可愛卡通花栗鼠仙女棒（大頭上半身）· 支援 Windows、Mac、iPhone 與 Android
             </p>
           </div>
           <button

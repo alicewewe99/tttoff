@@ -32,6 +32,7 @@ import {
   deleteHistoryRecord,
   loadDraft,
   loadHistory,
+  normalizeFormState,
   saveDraft,
   saveHistoryRecord,
 } from './utils/storage';
@@ -355,7 +356,7 @@ export default function App() {
                   ...prev,
                   attendance: [
                     ...prev.attendance,
-                    { id: createRowId(), name: '', status: '整天休息' },
+                    { id: createRowId(), name: '', status: '整天請假', note: '' },
                   ],
                 }))
               }
@@ -378,7 +379,7 @@ export default function App() {
                   ...prev,
                   attendance:
                     prev.attendance.length === 0
-                      ? [{ id: createRowId(), name: '', status }]
+                      ? [{ id: createRowId(), name: '', status, note: '' }]
                       : prev.attendance.map((row) => ({ ...row, status })),
                 }));
                 showToast(`出席狀態已全部設為「${status}」`);
@@ -507,7 +508,7 @@ export default function App() {
         records={history}
         onClose={() => setShowHistory(false)}
         onLoadRecord={(record) => {
-          setForm(record.form);
+          setForm(normalizeFormState(record.form));
           setShowHistory(false);
           showToast(`已載入 ${record.dateLabel || '先前'} 的請假紀錄。`);
         }}

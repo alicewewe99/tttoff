@@ -4,7 +4,7 @@ import { triggerFileDownload } from './leaveCard';
 export type IconStyleId = 'gouache' | 'classic';
 export type IconShapeId = 'rounded' | 'square' | 'circle';
 
-export const GOUACHE_ICON_SRC = '/src/assets/images/chipmunk_desktop_icon_1797048113266.jpg';
+export const GOUACHE_ICON_SRC = '/src/assets/images/christmas_chipmunk_icon_1797091178046.jpg';
 export const GOUACHE_ICON_FALLBACK = '/pwa-512x512.png';
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -77,7 +77,7 @@ export async function renderIconCanvas({
     ctx.clip();
   }
 
-  ctx.fillStyle = '#f8f2e4';
+  ctx.fillStyle = '#f5efe6';
   ctx.fillRect(0, 0, size, size);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';

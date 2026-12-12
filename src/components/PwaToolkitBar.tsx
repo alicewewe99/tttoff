@@ -80,14 +80,14 @@ export function PwaToolkitBar({
               onError={(e) => {
                 e.currentTarget.src = GOUACHE_ICON_FALLBACK;
               }}
-              alt="民俗水粉童話花栗鼠桌面圖示"
+              alt="聖誕花栗鼠仙女棒桌面圖示"
               referrerPolicy="no-referrer"
               className="w-14 h-14 object-cover block"
             />
           </button>
           <div className="min-w-0">
             <p className="font-black text-gray-900 text-sm md:text-base leading-snug">
-              網路 PWA 應用程式 · 已綁定水粉花栗鼠桌面圖示
+              網路 PWA 應用程式 · 已綁定聖誕花栗鼠仙女棒圖示
             </p>
             <p className="text-xs md:text-sm text-gray-600 mt-0.5">
               可直接使用網址安裝至桌面並離線操作，或下載「網路 PWA 檔案 (.zip)」上傳部署。

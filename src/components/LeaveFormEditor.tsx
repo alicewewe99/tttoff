@@ -1,5 +1,6 @@
 import { Copy, Image, Plus, Trash2, Users } from 'lucide-react';
 import {
+  ATTENDANCE_BATCH_OPTIONS,
   ATTENDANCE_OPTIONS,
   BUS_OPTIONS,
   MEAL_OPTIONS,
@@ -16,7 +17,10 @@ interface LeaveFormEditorProps {
   onChangeDate: (dateIso: string) => void;
   onChangeCaseName: (caseName: string) => void;
   onAddAttendance: () => void;
-  onUpdateAttendance: (id: string, patch: { name?: string; status?: AttendanceStatus }) => void;
+  onUpdateAttendance: (
+    id: string,
+    patch: { name?: string; status?: AttendanceStatus; note?: string }
+  ) => void;
   onRemoveAttendance: (id: string) => void;
   onBatchAttendance: (status: AttendanceStatus) => void;
   onAddBus: () => void;
@@ -143,13 +147,13 @@ export function LeaveFormEditor({
             1. 出席狀態
           </h2>
           <div className="flex flex-wrap gap-1.5">
-            {ATTENDANCE_OPTIONS.map((status) => (
+            {ATTENDANCE_BATCH_OPTIONS.map((status) => (
               <button
                 key={status}
                 type="button"
                 onClick={() => onBatchAttendance(status)}
                 className={`pixel-btn min-h-[36px] text-xs px-2.5 py-1 rounded-lg whitespace-nowrap ${
-                  status === '整天休息' ? 'pixel-btn-red' : 'pixel-btn-yellow'
+                  status === '整天請假' ? 'pixel-btn-red' : 'pixel-btn-yellow'
                 }`}
               >
                 全選：{status}
@@ -162,7 +166,7 @@ export function LeaveFormEditor({
           {form.attendance.map((row, index) => (
             <div
               key={row.id}
-              className="bg-white p-2.5 sm:p-3 rounded-xl border-2 border-gray-900 flex flex-wrap sm:flex-nowrap items-center gap-2"
+              className="bg-white p-2.5 sm:p-3 rounded-xl border-2 border-gray-900 flex flex-wrap items-center gap-2"
             >
               <input
                 type="text"
@@ -170,7 +174,7 @@ export function LeaveFormEditor({
                 placeholder="姓名（選填）"
                 value={row.name}
                 onChange={(e) => onUpdateAttendance(row.id, { name: e.target.value })}
-                className="border-2 border-gray-400 focus:border-gray-900 focus:outline-none px-3 py-2 min-h-[44px] rounded-lg flex-1 min-w-[140px] font-bold text-gray-900 placeholder:font-normal"
+                className="border-2 border-gray-400 focus:border-gray-900 focus:outline-none px-3 py-2 min-h-[44px] rounded-lg flex-1 min-w-[120px] font-bold text-gray-900 placeholder:font-normal"
               />
               <select
                 aria-label={`出席狀態 ${index + 1}`}
@@ -181,11 +185,19 @@ export function LeaveFormEditor({
                 className="border-2 border-gray-400 focus:border-gray-900 focus:outline-none px-3 py-2 min-h-[44px] rounded-lg font-bold bg-yellow-50 text-gray-900 cursor-pointer"
               >
                 {ATTENDANCE_OPTIONS.map((option) => (
-                  <option key={option} value={option}>
-                    {option}
+                  <option key={option.value} value={option.value}>
+                    {option.label}
                   </option>
                 ))}
               </select>
+              <input
+                type="text"
+                aria-label={`出席補充文字 ${index + 1}`}
+                placeholder={row.status === '自訂' ? '請輸入出席說明（選填）' : '文字輸入（選填）'}
+                value={row.note ?? ''}
+                onChange={(e) => onUpdateAttendance(row.id, { note: e.target.value })}
+                className="border-2 border-gray-400 focus:border-gray-900 focus:outline-none px-3 py-2 min-h-[44px] rounded-lg flex-1 min-w-[150px] font-bold text-gray-900 placeholder:font-normal"
+              />
               <button
                 type="button"
                 onClick={() => onRemoveAttendance(row.id)}

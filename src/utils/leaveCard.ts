@@ -25,8 +25,19 @@ export function collectLeaveData(form: LeaveFormState): CollectedLeaveData {
     dateLabel: formatLeaveDate(form.dateIso),
     caseName: form.caseName.trim(),
     attendance: form.attendance
-      .map((row) => ({ name: row.name.trim(), status: row.status }))
-      .filter((row) => row.name.length > 0),
+      .map((row) => {
+        const name = row.name.trim();
+        const note = (row.note ?? '').trim();
+        const status =
+          row.status === '自訂'
+            ? note || '自由填寫'
+            : note
+              ? `${row.status}（${note}）`
+              : row.status;
+        return { name, note, status };
+      })
+      .filter((row) => row.name.length > 0 || row.note.length > 0)
+      .map(({ name, status }) => ({ name, status })),
     bus: form.bus
       .map((row) => ({ name: row.name.trim(), status: row.status }))
       .filter((row) => row.name.length > 0),
@@ -58,7 +69,7 @@ export function formatLeaveNoticeText(data: CollectedLeaveData): string {
   if (data.attendance.length > 0) {
     text += '🏫 出席：\n';
     data.attendance.forEach((item) => {
-      text += `${item.name} - ${item.status}\n`;
+      text += `${item.name ? `${item.name} - ` : ''}${item.status}\n`;
     });
     text += '\n';
   }
@@ -146,7 +157,11 @@ export function renderMarioLeaveCard(data: CollectedLeaveData): string {
 
   ctx.font = '500 17px "Noto Sans TC", sans-serif';
   const attLines = data.attendance.flatMap((item) =>
-    wrapCanvasText(ctx, `• ${item.name} ： ${item.status}`, maxTextWidth)
+    wrapCanvasText(
+      ctx,
+      `• ${item.name ? `${item.name} ： ` : ''}${item.status}`,
+      maxTextWidth
+    )
   );
   const busLines = data.bus.flatMap((item) =>
     wrapCanvasText(ctx, `• ${item.name} ： ${item.status}`, maxTextWidth)
