@@ -19,16 +19,6 @@ export function usePWAInstall(onInstalled?: () => void) {
     const ua = window.navigator.userAgent.toLowerCase();
     setIsIOS(/iphone|ipad|ipod/.test(ua));
 
-    // Register static offline service worker on secure contexts / localhost
-    if (
-      'serviceWorker' in navigator &&
-      (window.location.protocol === 'https:' ||
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1')
-    ) {
-      navigator.serviceWorker.register('/sw.js').catch(() => {});
-    }
-
     const handleBeforeInstallPrompt = (event: Event) => {
       event.preventDefault();
       setDeferredPrompt(event as BeforeInstallPromptEvent);

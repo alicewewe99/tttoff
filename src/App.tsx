@@ -196,7 +196,7 @@ export default function App() {
     setIsExportingZip(true);
     try {
       await downloadCompletePwaZip();
-      showToast('已下載完整 PWA 檔案包 (.zip，含 manifest、sw.js 與全尺寸圖示)！');
+      showToast('已下載網路 PWA 檔案包 (.zip，含 index.html、manifest、sw.js 與圖示)！');
     } catch {
       showToast('打包 PWA 檔案失敗，請稍後再試。');
     } finally {

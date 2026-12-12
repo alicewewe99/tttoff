@@ -50,8 +50,8 @@ export function PwaToolkitBar({
                   點擊網址列右側的「安裝」圖示，即可像獨立應用程式一樣開啟。
                 </li>
                 <li>
-                  <strong className="text-gray-900">匯出完整 PWA 檔案：</strong>
-                  點擊「下載 PWA 完整包 (.zip)」即可取得含 <code>index.html</code>、<code>manifest.webmanifest</code>、<code>sw.js</code> 與全尺寸圖示的完整資料夾；或下載單一 <code>.html</code> 離線檔直接雙擊開啟。
+                  <strong className="text-gray-900">部署自己的網路 PWA 網站：</strong>
+                  點擊「網路 PWA 檔案 (.zip)」解壓縮後，將資料夾拖曳上傳至 Netlify Drop、GitHub Pages、Vercel 或任何網頁伺服器，即可讓大家以網址開啟並安裝 APP（亦提供「單機檔 (.html)」可免伺服器直接開啟）。
                 </li>
               </ul>
             </div>
@@ -87,10 +87,10 @@ export function PwaToolkitBar({
           </button>
           <div className="min-w-0">
             <p className="font-black text-gray-900 text-sm md:text-base leading-snug">
-              PWA 離線應用程式 · 已綁定水粉花栗鼠桌面圖示
+              網路 PWA 應用程式 · 已綁定水粉花栗鼠桌面圖示
             </p>
             <p className="text-xs md:text-sm text-gray-600 mt-0.5">
-              可直接安裝至主畫面，或匯出完整 PWA 檔案包（.zip）、單機 PWA 檔（.html）與桌面圖示。
+              可直接使用網址安裝至桌面並離線操作，或下載「網路 PWA 檔案 (.zip)」上傳部署。
             </p>
           </div>
         </div>
@@ -103,7 +103,7 @@ export function PwaToolkitBar({
             className="pixel-btn pixel-btn-blue min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap shrink-0 flex items-center gap-1.5 disabled:opacity-60"
           >
             <FileArchive className="w-4 h-4" />
-            <span>{isExportingZip ? '打包中...' : '下載 PWA 完整包 (.zip)'}</span>
+            <span>{isExportingZip ? '打包中...' : '網路 PWA 檔案 (.zip)'}</span>
           </button>
           <button
             type="button"

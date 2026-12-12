@@ -36,12 +36,26 @@ const RELATIVE_MANIFEST = JSON.stringify(
         purpose: 'maskable',
       },
     ],
+    shortcuts: [
+      {
+        name: '新增今日請假通知',
+        short_name: '今日請假',
+        url: './index.html',
+        icons: [
+          {
+            src: './pwa-192x192.png',
+            sizes: '192x192',
+            type: 'image/png',
+          },
+        ],
+      },
+    ],
   },
   null,
   2
 );
 
-const RELATIVE_SW = `const CACHE_NAME = 'elder-leave-pwa-bundle-v1';
+const RELATIVE_SW = `const CACHE_NAME = 'elder-leave-web-pwa-v2';
 const CORE_ASSETS = [
   './',
   './index.html',
@@ -52,6 +66,12 @@ const CORE_ASSETS = [
   './pwa-maskable-512x512.png',
   './apple-touch-icon.png',
 ];
+
+const CACHEABLE_EXTERNAL_HOSTS = new Set([
+  'cdn.tailwindcss.com',
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+]);
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -72,48 +92,88 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  if (event.request.method !== 'GET') return;
+  const { request } = event;
+  if (request.method !== 'GET') return;
+
+  const url = new URL(request.url);
+  const isSameOrigin = url.origin === self.location.origin;
+  const isExternalRuntime = CACHEABLE_EXTERNAL_HOSTS.has(url.hostname);
+
+  if (!isSameOrigin && !isExternalRuntime) return;
+
+  if (isExternalRuntime) {
+    event.respondWith(
+      caches.match(request).then(
+        (cached) =>
+          cached ||
+          fetch(request)
+            .then((response) => {
+              if (response && (response.status === 200 || response.type === 'opaque')) {
+                const clone = response.clone();
+                caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+              }
+              return response;
+            })
+            .catch(() => new Response('', { status: 503 }))
+      )
+    );
+    return;
+  }
+
   event.respondWith(
-    fetch(event.request)
+    fetch(request)
       .then((response) => {
         if (response && response.status === 200) {
           const clone = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, clone)).catch(() => {});
+          caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
         }
         return response;
       })
-      .catch(() => caches.match(event.request).then((cached) => cached || caches.match('./index.html')))
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          if (request.mode === 'navigate') {
+            return caches.match('./index.html') || caches.match('./');
+          }
+          return new Response('', { status: 503 });
+        })
+      )
   );
 });
 `;
 
-const README_TXT = `長輩請假通知系統 — 完整 PWA 應用程式檔案包
-============================================
+const README_TXT = `長輩請假通知系統 — 網路 PWA 應用程式部署檔案包
+==================================================
 
 包含檔案：
-- index.html                主程式（已綁定 manifest、離線 Service Worker 與花栗鼠圖示）
-- manifest.webmanifest      PWA 應用程式設定檔（支援 iOS / Android / 電腦安裝）
-- sw.js                     離線快取 Service Worker
+- index.html                網路 PWA 主程式（支援離線、安裝 APP 與花栗鼠圖示）
+- manifest.webmanifest      標準 Web App Manifest（支援 iOS / Android / 電腦安裝）
+- sw.js                     網路 PWA 離線快取 Service Worker（含字型與樣式快取）
+- .nojekyll                 確保上傳至 GitHub Pages 時完整提供所有靜態檔案
 - pwa-192x192.png           標準 PWA 圖示（192×192）
 - pwa-512x512.png           高解析度 PWA 圖示（512×512）
 - pwa-maskable-512x512.png  Android 自適應安全邊距圖示（512×512）
 - apple-touch-icon.png      iPhone / iPad 主畫面圖示（180×180）
-- favicon.ico               Windows 桌面捷徑多尺寸圖示（16 / 32 / 48 / 256px）
+- favicon.ico               Windows 桌面捷徑與瀏覽器多尺寸圖示（16 / 32 / 48 / 256px）
 
-安裝與使用方式：
-1. 免費上傳即可手機/電腦安裝為 APP：
-   解壓縮後，將整個資料夾拖曳至 Netlify Drop (https://app.netlify.com/drop)
-   或上傳至 GitHub Pages / Vercel，以瀏覽器開啟網址即可點選「安裝 APP」或「加入主畫面」。
-2. 本機測試 PWA 離線安裝：
+一、快速部署為網路 PWA（免費，手機與電腦皆可開啟安裝）：
+1. 解壓縮此檔案包後，將整個資料夾拖曳至：
+   - Netlify Drop：https://app.netlify.com/drop
+   - Cloudflare Pages / Vercel / GitHub Pages
+   - 或公司／單位自己的 HTTPS 網頁伺服器（支援放在根目錄或子資料夾）
+2. 取得網址後，用手機 Safari（「分享」→「加入主畫面」）或 Chrome（「安裝應用程式」）
+   即可把「長輩請假通知」安裝到桌面，無網路時也可離線使用。
+
+二、本機電腦測試網路 PWA：
    在解壓縮後的資料夾開啟終端機執行：npx serve .
-   接著開啟 http://localhost:3000 即可安裝。
-3. 直接單機使用（免網路伺服器）：
-   直接雙擊 index.html 即可開啟使用；若要自訂 Windows 桌面捷徑圖示，
-   對捷徑按右鍵 →「內容」→「變更圖示」→ 選擇資料夾內的 favicon.ico 即可。
+   接著開啟 http://localhost:3000 即可測試離線快取與安裝 APP。
+
+三、純單機直接開啟（免上傳伺服器）：
+   直接雙擊資料夾內的 index.html 即可在瀏覽器離線使用。
 `;
 
-function prepareBundleIndexHtml(rawHtml: string): string {
-  const staticHeadLinks = `  <link rel="manifest" href="./manifest.webmanifest">
+export function prepareBundleIndexHtml(rawHtml: string): string {
+  const staticHeadLinks = `  <link id="dynamicManifest" rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link id="dynamicFavicon" rel="icon" type="image/png" sizes="192x192" href="./pwa-192x192.png">
   <link id="dynamicAppleIcon" rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">`;
@@ -123,12 +183,11 @@ function prepareBundleIndexHtml(rawHtml: string): string {
     staticHeadLinks
   );
 
-  // Use real ./sw.js when hosted on http(s)/localhost instead of a blob URL (which Chromium rejects for SW registration)
-  const swRegistrationSnippet = `      if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+  const swRegistrationSnippet = `if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
         navigator.serviceWorker.register('./sw.js', { scope: './' }).then(() => {
           const badge = document.getElementById('pwaStatusBadge');
           if (badge && !window.matchMedia('(display-mode: standalone)').matches) {
-            badge.textContent = '⚡ PWA 離線就緒';
+            badge.textContent = '⚡ 網路 PWA 離線就緒';
           }
         }).catch(() => {});
       }`;
@@ -138,7 +197,6 @@ function prepareBundleIndexHtml(rawHtml: string): string {
     swRegistrationSnippet
   );
 
-  // Keep the static manifest link when loaded over HTTP(S)/localhost instead of overriding it with a blob URL
   html = html.replace(
     /const manifestLink = document\.getElementById\('dynamicManifest'\);\s*if \(manifestLink\) manifestLink\.href = manifestUrl;/,
     `const manifestLink = document.getElementById('dynamicManifest');
@@ -189,11 +247,12 @@ export async function downloadCompletePwaZip(): Promise<void> {
     fetchBytes('/favicon.ico'),
   ]);
 
-  const folder = '長輩請假通知系統_PWA/';
+  const folder = '長輩請假通知系統_網路PWA/';
   const entries: ZipEntryInput[] = [
     { name: `${folder}index.html`, data: encoder.encode(prepareBundleIndexHtml(rawHtml)) },
     { name: `${folder}manifest.webmanifest`, data: encoder.encode(RELATIVE_MANIFEST) },
     { name: `${folder}sw.js`, data: encoder.encode(RELATIVE_SW) },
+    { name: `${folder}.nojekyll`, data: encoder.encode('') },
     { name: `${folder}pwa-192x192.png`, data: icon192 },
     { name: `${folder}pwa-512x512.png`, data: icon512 },
     { name: `${folder}pwa-maskable-512x512.png`, data: iconMaskable },
@@ -204,5 +263,5 @@ export async function downloadCompletePwaZip(): Promise<void> {
 
   const zipBlob = buildZipBlob(entries);
   const url = URL.createObjectURL(zipBlob);
-  triggerFileDownload(url, '長輩請假通知系統_PWA完整包.zip', true);
+  triggerFileDownload(url, '長輩請假通知系統_網路PWA檔案.zip', true);
 }
