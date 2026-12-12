@@ -1,0 +1,6 @@
+{
+  "name": "長輩請假通知系統",
+  "description": "瑪利歐蘑菇冒險風格每日長輩請假通知系統，支援出席、交通車、伙食與備註快速編輯，一鍵複製通知文字、產生高解析度圖卡與 PWA 離線使用。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

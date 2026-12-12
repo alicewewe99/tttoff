@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#f6ebd9" />
+  <rect x="18" y="18" width="476" height="476" fill="none" stroke="#c84b31" stroke-width="18" />
+  <rect x="36" y="36" width="440" height="440" fill="none" stroke="#d98a2b" stroke-width="6" stroke-dasharray="14 10" />
+
+  <!-- Corner folk leaves -->
+  <path d="M85,110 Q114,82 129,91 Q101,119 85,110 Z" fill="#5b7a53" />
+  <path d="M427,110 Q398,82 383,91 Q411,119 427,110 Z" fill="#5b7a53" />
+  <path d="M85,402 Q114,430 129,421 Q101,393 85,402 Z" fill="#5b7a53" />
+  <path d="M427,402 Q398,430 383,421 Q411,393 427,402 Z" fill="#5b7a53" />
+
+  <!-- Corner folk flowers -->
+  <g transform="translate(88,88)">
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(60)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(120)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(180)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(240)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(300)" />
+    <circle r="12" fill="#e8a838" />
+  </g>
+  <g transform="translate(424,88)">
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(60)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(120)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(180)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(240)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(300)" />
+    <circle r="12" fill="#c84b31" />
+  </g>
+  <g transform="translate(88,424)">
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(60)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(120)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(180)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(240)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#d98a2b" transform="rotate(300)" />
+    <circle r="12" fill="#c84b31" />
+  </g>
+  <g transform="translate(424,424)">
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(60)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(120)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(180)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(240)" />
+    <ellipse cx="0" cy="-22" rx="12" ry="20" fill="#c84b31" transform="rotate(300)" />
+    <circle r="12" fill="#e8a838" />
+  </g>
+
+  <!-- Tail -->
+  <path d="M210,360 C100,350 90,210 175,195 C220,188 235,250 215,315 Z" fill="#b8532a" />
+  <path d="M142,295 Q148,245 182,222" fill="none" stroke="#f5e2c4" stroke-width="10" stroke-linecap="round" />
+  <path d="M160,310 Q165,265 195,242" fill="none" stroke="#6b2e18" stroke-width="7" stroke-linecap="round" />
+
+  <!-- Body & belly -->
+  <ellipse cx="255" cy="335" rx="68" ry="82" fill="#cf6a36" />
+  <ellipse cx="262" cy="345" rx="42" ry="58" fill="#f7e6cb" />
+  <circle cx="262" cy="348" r="11" fill="#c84b31" />
+  <circle cx="262" cy="348" r="5" fill="#e8a838" />
+
+  <!-- Ears -->
+  <circle cx="205" cy="165" r="26" fill="#b8532a" />
+  <circle cx="305" cy="165" r="26" fill="#b8532a" />
+  <circle cx="205" cy="167" r="14" fill="#eab68a" />
+  <circle cx="305" cy="167" r="14" fill="#eab68a" />
+
+  <!-- Head & cheeks -->
+  <circle cx="255" cy="225" r="68" fill="#d67038" />
+  <circle cx="215" cy="245" r="38" fill="#d67038" />
+  <circle cx="295" cy="245" r="38" fill="#d67038" />
+
+  <!-- Stripes -->
+  <path d="M255,160 L255,184 M237,164 L241,185 M273,164 L269,185" stroke="#5e2714" stroke-width="6" stroke-linecap="round" />
+
+  <!-- Blush -->
+  <ellipse cx="208" cy="246" rx="17" ry="11" fill="#cd4430" fill-opacity="0.55" />
+  <ellipse cx="302" cy="246" rx="17" ry="11" fill="#cd4430" fill-opacity="0.55" />
+
+  <!-- Eyes -->
+  <circle cx="230" cy="222" r="11" fill="#36180d" />
+  <circle cx="280" cy="222" r="11" fill="#36180d" />
+  <circle cx="227" cy="218" r="4" fill="#ffffff" />
+  <circle cx="277" cy="218" r="4" fill="#ffffff" />
+
+  <!-- Nose & smile -->
+  <ellipse cx="255" cy="238" rx="8" ry="6" fill="#a83224" />
+  <path d="M240,247 Q247,256 255,248 Q263,256 270,247" fill="none" stroke="#4a1e10" stroke-width="4" stroke-linecap="round" />
+
+  <!-- Fairy wand -->
+  <line x1="295" y1="315" x2="395" y2="190" stroke="#7a3b1e" stroke-width="9" stroke-linecap="round" />
+  <circle cx="308" cy="302" r="15" fill="#d67038" />
+  <circle cx="225" cy="312" r="15" fill="#d67038" />
+  <circle cx="398" cy="185" r="50" fill="#ebaf37" fill-opacity="0.28" />
+  <polygon points="398,149 408,172 433,174 414,191 419,215 398,202 377,215 382,191 363,174 388,172" fill="#f2b632" stroke="#c84b31" stroke-width="4" stroke-linejoin="round" />
+
+  <!-- Feet -->
+  <ellipse cx="225" cy="412" rx="22" ry="12" fill="#b8532a" />
+  <ellipse cx="285" cy="412" rx="22" ry="12" fill="#b8532a" />
+</svg>

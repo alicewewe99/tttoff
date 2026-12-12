@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    font-family: 'Noto Sans TC', sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background-color: #5c94fc;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.45) 14%, transparent 15%),
+      radial-gradient(rgba(255, 255, 255, 0.35) 14%, transparent 15%);
+    background-size: 64px 64px;
+    background-position: 0 0, 32px 32px;
+    color: #111827;
+    min-height: 100vh;
+  }
+}
+
+.mario-font {
+  font-family: 'Press Start 2P', 'Noto Sans TC', cursive;
+}
+
+.pixel-box {
+  border: 4px solid #111827;
+  box-shadow: 0 6px 0 #111827;
+}
+
+.pixel-box-framed {
+  border: 4px solid #111827;
+  box-shadow: 0 6px 0 #111827, inset 0 0 0 3px #ffffff;
+}
+
+.pixel-btn {
+  position: relative;
+  border: 3px solid #111827;
+  box-shadow: 0 4px 0 #111827;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.12s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.12s ease;
+}
+
+.pixel-btn:hover {
+  filter: brightness(1.04);
+}
+
+.pixel-btn:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #111827;
+}
+
+.pixel-btn:focus-visible {
+  outline: 3px solid #fde047;
+  outline-offset: 2px;
+}
+
+.pixel-btn-red {
+  background-color: #dc2626;
+  color: #ffffff;
+}
+
+.pixel-btn-yellow {
+  background-color: #fbd000;
+  color: #111827;
+}
+
+.pixel-btn-green {
+  background-color: #16a34a;
+  color: #ffffff;
+}
+
+.pixel-btn-blue {
+  background-color: #1d4ed8;
+  color: #ffffff;
+}
+
+.pixel-btn-white {
+  background-color: #ffffff;
+  color: #111827;
+}
+
+.pixel-btn-gray {
+  background-color: #4b5563;
+  color: #ffffff;
+}
+
+.mario-brick-strip {
+  background-color: #b84418;
+  background-image:
+    linear-gradient(to right, rgba(17, 24, 39, 0.35) 2px, transparent 2px),
+    linear-gradient(to bottom, rgba(17, 24, 39, 0.35) 2px, transparent 2px);
+  background-size: 28px 14px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #eff6ff;
+  border-left: 2px solid #111827;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #dc2626;
+  border: 2px solid #111827;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .pixel-btn,
+  .mario-bounce {
+    animation: none !important;
+    transition: none !important;
+  }
+}
