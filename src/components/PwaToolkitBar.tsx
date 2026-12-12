@@ -1,13 +1,15 @@
-import { Download, FileCode2, Sparkles, X } from 'lucide-react';
+import { Download, FileArchive, FileCode2, Sparkles, X } from 'lucide-react';
 import { GOUACHE_ICON_FALLBACK, GOUACHE_ICON_SRC } from '../utils/iconExport';
 
 interface PwaToolkitBarProps {
   isInstallable: boolean;
   isInstalled: boolean;
   showGuide: boolean;
+  isExportingZip: boolean;
   onCloseGuide: () => void;
   onTriggerInstall: () => void;
   onOpenIconStudio: () => void;
+  onDownloadPwaZip: () => void;
   onDownloadStandaloneHtml: () => void;
 }
 
@@ -15,9 +17,11 @@ export function PwaToolkitBar({
   isInstallable,
   isInstalled,
   showGuide,
+  isExportingZip,
   onCloseGuide,
   onTriggerInstall,
   onOpenIconStudio,
+  onDownloadPwaZip,
   onDownloadStandaloneHtml,
 }: PwaToolkitBarProps) {
   return (
@@ -46,8 +50,8 @@ export function PwaToolkitBar({
                   點擊網址列右側的「安裝」圖示，即可像獨立應用程式一樣開啟。
                 </li>
                 <li>
-                  <strong className="text-gray-900">單機檔案與 Windows 圖示：</strong>
-                  可下載「單機版系統檔 (.html)」或開啟「桌面圖示中心」下載 <code>.ico</code> 捷徑圖示。
+                  <strong className="text-gray-900">匯出完整 PWA 檔案：</strong>
+                  點擊「下載 PWA 完整包 (.zip)」即可取得含 <code>index.html</code>、<code>manifest.webmanifest</code>、<code>sw.js</code> 與全尺寸圖示的完整資料夾；或下載單一 <code>.html</code> 離線檔直接雙擊開啟。
                 </li>
               </ul>
             </div>
@@ -63,7 +67,7 @@ export function PwaToolkitBar({
         </section>
       )}
 
-      <section className="bg-white rounded-2xl p-4 pixel-box-framed flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <section className="bg-white rounded-2xl p-4 pixel-box-framed flex flex-col xl:flex-row xl:items-center justify-between gap-4">
         <div className="flex items-center gap-3.5 min-w-0">
           <button
             type="button"
@@ -83,10 +87,10 @@ export function PwaToolkitBar({
           </button>
           <div className="min-w-0">
             <p className="font-black text-gray-900 text-sm md:text-base leading-snug">
-              已綁定「民俗水粉童話花栗鼠」專屬桌面圖示
+              PWA 離線應用程式 · 已綁定水粉花栗鼠桌面圖示
             </p>
             <p className="text-xs md:text-sm text-gray-600 mt-0.5">
-              支援下載 Windows 捷徑圖示（.ico）、多尺寸 PNG、加入主畫面或保存單機離線檔。
+              可直接安裝至主畫面，或匯出完整 PWA 檔案包（.zip）、單機 PWA 檔（.html）與桌面圖示。
             </p>
           </div>
         </div>
@@ -94,11 +98,28 @@ export function PwaToolkitBar({
         <div className="flex flex-wrap items-center gap-2 shrink-0">
           <button
             type="button"
+            disabled={isExportingZip}
+            onClick={onDownloadPwaZip}
+            className="pixel-btn pixel-btn-blue min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap shrink-0 flex items-center gap-1.5 disabled:opacity-60"
+          >
+            <FileArchive className="w-4 h-4" />
+            <span>{isExportingZip ? '打包中...' : '下載 PWA 完整包 (.zip)'}</span>
+          </button>
+          <button
+            type="button"
+            onClick={onDownloadStandaloneHtml}
+            className="pixel-btn pixel-btn-green min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap shrink-0 flex items-center gap-1.5"
+          >
+            <FileCode2 className="w-4 h-4" />
+            <span>單機檔 (.html)</span>
+          </button>
+          <button
+            type="button"
             onClick={onOpenIconStudio}
             className="pixel-btn pixel-btn-yellow min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap shrink-0 flex items-center gap-1.5"
           >
             <Sparkles className="w-4 h-4" />
-            <span>下載桌面圖示</span>
+            <span>桌面圖示</span>
           </button>
           {!isInstalled && (
             <button
@@ -110,14 +131,6 @@ export function PwaToolkitBar({
               <span>{isInstallable ? '一鍵安裝 APP' : '安裝教學'}</span>
             </button>
           )}
-          <button
-            type="button"
-            onClick={onDownloadStandaloneHtml}
-            className="pixel-btn pixel-btn-green min-h-[42px] px-3.5 py-2 rounded-xl text-xs sm:text-sm whitespace-nowrap shrink-0 flex items-center gap-1.5"
-          >
-            <FileCode2 className="w-4 h-4" />
-            <span>下載系統檔 (.html)</span>
-          </button>
         </div>
       </section>
     </div>

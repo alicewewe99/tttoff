@@ -1,12 +1,15 @@
-const CACHE_NAME = 'elder-leave-pwa-v1';
+const CACHE_NAME = 'elder-leave-pwa-v2';
 const CORE_ASSETS = [
   '/',
+  '/index.html',
   '/manifest.webmanifest',
+  '/favicon.ico',
   '/icon.svg',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
   '/pwa-maskable-512x512.png',
   '/apple-touch-icon.png',
+  '/standalone-leave-system.html',
 ];
 
 self.addEventListener('install', (event) => {
@@ -43,8 +46,10 @@ self.addEventListener('fetch', (event) => {
             cached ||
             fetch(request)
               .then((response) => {
-                const clone = response.clone();
-                caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+                if (response && (response.status === 200 || response.type === 'opaque')) {
+                  const clone = response.clone();
+                  caches.open(CACHE_NAME).then((cache) => cache.put(request, clone)).catch(() => {});
+                }
                 return response;
               })
               .catch(() => new Response('', { status: 503 }))
@@ -63,6 +68,14 @@ self.addEventListener('fetch', (event) => {
         }
         return response;
       })
-      .catch(() => caches.match(request).then((cached) => cached || caches.match('/')))
+      .catch(() =>
+        caches.match(request).then((cached) => {
+          if (cached) return cached;
+          if (request.mode === 'navigate') {
+            return caches.match('/index.html') || caches.match('/');
+          }
+          return new Response('', { status: 503 });
+        })
+      )
   );
 });

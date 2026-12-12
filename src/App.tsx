@@ -22,6 +22,10 @@ import {
   triggerFileDownload,
 } from './utils/leaveCard';
 import {
+  downloadCompletePwaZip,
+  downloadStandalonePwaHtml,
+} from './utils/pwaBundleExport';
+import {
   clearDraft,
   createEmptyForm,
   createRowId,
@@ -39,6 +43,7 @@ export default function App() {
   const [showGuide, setShowGuide] = useState(false);
   const [showIconModal, setShowIconModal] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
+  const [isExportingZip, setIsExportingZip] = useState(false);
   const [justCopied, setJustCopied] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [cardImageUrl, setCardImageUrl] = useState('');
@@ -180,15 +185,22 @@ export default function App() {
 
   const handleDownloadStandaloneHtml = useCallback(async () => {
     try {
-      const response = await fetch('/standalone-leave-system.html');
-      if (!response.ok) throw new Error('missing file');
-      const htmlText = await response.text();
-      const blob = new Blob([htmlText], { type: 'text/html;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      triggerFileDownload(url, '長輩請假通知系統_電腦單機版.html', true);
-      showToast('已下載電腦單機版系統檔 (.html)！');
+      await downloadStandalonePwaHtml();
+      showToast('已下載單機 PWA 系統檔 (.html，含花栗鼠圖示)！');
     } catch {
       showToast('下載單機檔案失敗，請稍後再試。');
+    }
+  }, [showToast]);
+
+  const handleDownloadPwaZip = useCallback(async () => {
+    setIsExportingZip(true);
+    try {
+      await downloadCompletePwaZip();
+      showToast('已下載完整 PWA 檔案包 (.zip，含 manifest、sw.js 與全尺寸圖示)！');
+    } catch {
+      showToast('打包 PWA 檔案失敗，請稍後再試。');
+    } finally {
+      setIsExportingZip(false);
     }
   }, [showToast]);
 
@@ -323,10 +335,12 @@ export default function App() {
           isInstallable={isInstallable}
           isInstalled={isInstalled}
           showGuide={showGuide}
+          isExportingZip={isExportingZip}
           onCloseGuide={() => setShowGuide(false)}
           onTriggerInstall={handleTriggerInstall}
           onOpenIconStudio={() => setShowIconModal(true)}
-          onDownloadStandaloneHtml={handleDownloadStandaloneHtml}
+          onDownloadPwaZip={() => void handleDownloadPwaZip()}
+          onDownloadStandaloneHtml={() => void handleDownloadStandaloneHtml()}
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
