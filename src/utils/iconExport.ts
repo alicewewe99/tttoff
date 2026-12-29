@@ -4,7 +4,7 @@ import { triggerFileDownload } from './leaveCard';
 export type IconStyleId = 'gouache' | 'classic';
 export type IconShapeId = 'rounded' | 'square' | 'circle';
 
-export const GOUACHE_ICON_SRC = '/src/assets/images/christmas_chipmunk_icon_1797091178046.jpg';
+export const GOUACHE_ICON_SRC = '/assets/aistudio/C102F838-2CE8-4269-B2F0-C09801F4EC0D_bbad4b60.png';
 export const GOUACHE_ICON_FALLBACK = '/pwa-512x512.png';
 
 function loadImage(src: string): Promise<HTMLImageElement> {
@@ -58,13 +58,17 @@ export async function renderIconCanvas({
   if (!ctx) return canvas;
 
   const sourceUrl =
-    style === 'classic' ? generateFolkChipmunkIcon() : GOUACHE_ICON_FALLBACK;
+    style === 'classic' ? generateFolkChipmunkIcon() : GOUACHE_ICON_SRC;
 
   let img: HTMLImageElement;
   try {
     img = await loadImage(sourceUrl);
   } catch {
-    img = await loadImage(generateFolkChipmunkIcon());
+    try {
+      img = await loadImage(GOUACHE_ICON_FALLBACK);
+    } catch {
+      img = await loadImage(generateFolkChipmunkIcon());
+    }
   }
 
   ctx.save();
@@ -77,7 +81,7 @@ export async function renderIconCanvas({
     ctx.clip();
   }
 
-  ctx.fillStyle = '#f5efe6';
+  ctx.fillStyle = '#2d3c66';
   ctx.fillRect(0, 0, size, size);
   ctx.imageSmoothingEnabled = true;
   ctx.imageSmoothingQuality = 'high';

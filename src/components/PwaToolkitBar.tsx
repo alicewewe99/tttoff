@@ -73,21 +73,21 @@ export function PwaToolkitBar({
             type="button"
             onClick={onOpenIconStudio}
             title="點擊開啟桌面圖示製作與下載"
-            className="shrink-0 rounded-xl border-2 border-gray-900 shadow-[2px_2px_0_#111827] overflow-hidden bg-[#f8f2e4] cursor-pointer hover:scale-[1.03] transition-transform"
+            className="shrink-0 rounded-xl border-2 border-gray-900 shadow-[2px_2px_0_#111827] overflow-hidden bg-[#2d3c66] cursor-pointer hover:scale-[1.03] transition-transform"
           >
             <img
               src={GOUACHE_ICON_SRC}
               onError={(e) => {
                 e.currentTarget.src = GOUACHE_ICON_FALLBACK;
               }}
-              alt="聖誕花栗鼠仙女棒桌面圖示"
+              alt="魔法鱷魚與貓頭鷹桌面圖示"
               referrerPolicy="no-referrer"
               className="w-14 h-14 object-cover block"
             />
           </button>
           <div className="min-w-0">
             <p className="font-black text-gray-900 text-sm md:text-base leading-snug">
-              網路 PWA 應用程式 · 已綁定聖誕花栗鼠仙女棒圖示
+              網路 PWA 應用程式 · 已綁定專屬魔法鱷魚桌面圖示
             </p>
             <p className="text-xs md:text-sm text-gray-600 mt-0.5">
               可直接使用網址安裝至桌面並離線操作，或下載「網路 PWA 檔案 (.zip)」上傳部署。

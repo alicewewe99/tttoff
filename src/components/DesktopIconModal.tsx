@@ -18,8 +18,8 @@ interface DesktopIconModalProps {
 }
 
 const STYLE_OPTIONS: { id: IconStyleId; label: string; desc: string }[] = [
-  { id: 'gouache', label: '聖誕花栗鼠仙女棒版', desc: '聖誕帽圍巾大頭上半身與星星仙女棒' },
-  { id: 'classic', label: '經典民俗童話版', desc: '手繪水粉花框花栗鼠圖示' },
+  { id: 'gouache', label: '魔法鱷魚貓頭鷹版', desc: '使用您上傳的魔法鱷魚與雪白貓頭鷹插畫' },
+  { id: 'classic', label: '經典民俗童話版', desc: '原版手繪水粉花框花栗鼠圖示' },
 ];
 
 const LABEL_PRESETS = ['', '請假通知', '每日請假'];
@@ -68,7 +68,7 @@ export function DesktopIconModal({
 
   if (!open) return null;
 
-  const baseName = `長輩請假通知_${style === 'gouache' ? '聖誕花栗鼠' : '經典花栗鼠'}`;
+  const baseName = `長輩請假通知_${style === 'gouache' ? '魔法鱷魚' : '經典花栗鼠'}`;
 
   const handleDownloadIco = async () => {
     setExporting(true);
@@ -112,7 +112,7 @@ export function DesktopIconModal({
               桌面圖示製作與下載
             </h2>
             <p className="text-xs text-white/90">
-              聖誕可愛卡通花栗鼠仙女棒（大頭上半身）· 支援 Windows、Mac、iPhone 與 Android
+              魔法鱷魚與貓頭鷹插畫圖示 · 支援 Windows、Mac、iPhone 與 Android
             </p>
           </div>
           <button
@@ -186,7 +186,7 @@ export function DesktopIconModal({
                           className="w-full h-full object-contain drop-shadow-[0_3px_4px_rgba(0,0,0,0.22)]"
                         />
                       ) : (
-                        <div className="w-full h-full rounded-2xl bg-[#f8f2e4] border border-amber-200" />
+                        <div className="w-full h-full rounded-2xl bg-[#2d3c66]/20 border border-slate-300" />
                       )}
                     </div>
                     <span className="text-xs sm:text-sm font-black text-gray-900">
@@ -298,7 +298,7 @@ export function DesktopIconModal({
               <strong>Mac 電腦：</strong>用預覽程式打開 512×512 PNG 按 <code>⌘C</code> 複製，在檔案「取得資訊 (⌘I)」點左上角小圖示按 <code>⌘V</code> 貼上。
             </p>
             <p>
-              <strong>手機主畫面：</strong>此系統已自動綁定高解析度花栗鼠圖示，使用 Safari「加入主畫面」或 Chrome「安裝應用程式」即會直接顯示。
+              <strong>手機主畫面：</strong>此系統已自動綁定您的專屬高解析度圖示，使用 Safari「加入主畫面」或 Chrome「安裝應用程式」即會直接顯示。
             </p>
           </div>
         </div>

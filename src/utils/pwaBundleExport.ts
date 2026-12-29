@@ -146,7 +146,7 @@ const README_TXT = `長輩請假通知系統 — 網路 PWA 應用程式部署�
 ==================================================
 
 包含檔案：
-- index.html                網路 PWA 主程式（支援離線、安裝 APP 與花栗鼠圖示）
+- index.html                網路 PWA 主程式（支援離線、安裝 APP 與專屬桌面圖示）
 - manifest.webmanifest      標準 Web App Manifest（支援 iOS / Android / 電腦安裝）
 - sw.js                     網路 PWA 離線快取 Service Worker（含字型與樣式快取）
 - .nojekyll                 確保上傳至 GitHub Pages 時完整提供所有靜態檔案

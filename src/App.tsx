@@ -187,7 +187,7 @@ export default function App() {
   const handleDownloadStandaloneHtml = useCallback(async () => {
     try {
       await downloadStandalonePwaHtml();
-      showToast('已下載單機 PWA 系統檔 (.html，含花栗鼠圖示)！');
+      showToast('已下載單機 PWA 系統檔 (.html，含專屬桌面圖示)！');
     } catch {
       showToast('下載單機檔案失敗，請稍後再試。');
     }
@@ -289,7 +289,7 @@ export default function App() {
               src="/pwa-192x192.png"
               alt="長輩請假通知圖示"
               referrerPolicy="no-referrer"
-              className="w-10 h-10 rounded-xl border-2 border-gray-900 shadow-[2px_2px_0_#111827] object-cover bg-[#f8f2e4] shrink-0"
+              className="w-10 h-10 rounded-xl border-2 border-gray-900 shadow-[2px_2px_0_#111827] object-cover bg-[#2d3c66] shrink-0"
             />
             <h1 className="text-xl sm:text-2xl font-black tracking-wide text-yellow-300 drop-shadow-[0_3px_0_#111827] whitespace-nowrap">
               長輩請假通知
